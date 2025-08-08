@@ -11,9 +11,6 @@ import {
   Star,
   BarChart3,
   Shuffle,
-  Eye,
-  Shield,
-  Globe,
   Twitter,
   Facebook,
   Linkedin
@@ -88,7 +85,7 @@ const Homepage: React.FC = () => {
       <Navigation isHomepage={true} />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section id="hero" className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <motion.h1
@@ -159,8 +156,106 @@ const Homepage: React.FC = () => {
         </div>
       </section>
 
+      {/* About Section */}
+      <section id="about" className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-white mb-4">About PolitIQ</h2>
+            <p className="text-xl text-white/80 mb-8 max-w-3xl mx-auto">
+              PolitIQ is an AI-powered platform dedicated to helping users decode political news, uncover bias, and understand media framing. Our mission is to make news analysis transparent, accessible, and insightful for everyone.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="glass-card p-6 rounded-2xl text-center"
+            >
+              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Zap className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Our Vision</h3>
+              <p className="text-white/80">
+                Creating a more informed society by making media bias analysis accessible to everyone
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="glass-card p-6 rounded-2xl text-center"
+            >
+              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Brain className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Our Technology</h3>
+              <p className="text-white/80">
+                State-of-the-art AI powered by Google's Gemini model for accurate and nuanced analysis
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="glass-card p-6 rounded-2xl text-center"
+            >
+              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Users className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Our Community</h3>
+              <p className="text-white/80">
+                Join thousands of users committed to understanding diverse perspectives in politics
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="glass-card p-8 rounded-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4">Why PolitIQ?</h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start space-x-3">
+                    <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                    <p className="text-white/80">Real-time analysis of news articles as they're published</p>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                    <p className="text-white/80">Advanced AI technology that understands context and nuance</p>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                    <p className="text-white/80">Comprehensive bias detection across political spectrum</p>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                    <p className="text-white/80">User-friendly interface for easy navigation and analysis</p>
+                  </li>
+                </ul>
+              </div>
+              <div className="relative">
+                <div className="aspect-video rounded-xl overflow-hidden">
+                  <img
+                    src="https://images.pexels.com/photos/4386476/pexels-photo-4386476.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="PolitIQ Analysis Dashboard"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-blue-500/20" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="features" className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-white mb-4">
@@ -200,7 +295,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="how-it-works" className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-white mb-4">
@@ -285,7 +380,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="testimonials" className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-white mb-4">
@@ -336,7 +431,7 @@ const Homepage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="cta" className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -359,6 +454,20 @@ const Homepage: React.FC = () => {
               <ArrowRight className="w-5 h-5" />
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto glass-card p-8 rounded-2xl shadow-2xl">
+          <h2 className="text-3xl font-bold text-white mb-4 text-center">Contact Us</h2>
+          <p className="text-white/80 mb-6 text-center">Have questions, feedback, or want to collaborate? Reach out to the PolitIQ team!</p>
+          <form className="space-y-4">
+            <input type="text" placeholder="Your Name" className="w-full px-4 py-3 rounded-lg bg-dark-900 text-white placeholder-white/60 focus:outline-none" />
+            <input type="email" placeholder="Your Email" className="w-full px-4 py-3 rounded-lg bg-dark-900 text-white placeholder-white/60 focus:outline-none" />
+            <textarea placeholder="Your Message" className="w-full px-4 py-3 rounded-lg bg-dark-900 text-white placeholder-white/60 focus:outline-none" rows={4}></textarea>
+            <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-all w-full">Send Message</button>
+          </form>
         </div>
       </section>
 

@@ -7,14 +7,12 @@ import {
   LogOut, 
   Menu, 
   X, 
-  Moon, 
-  Sun,
   User,
   TrendingUp,
   Zap
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-
+import { CursorGlow } from './CursorGlow';
 interface NavigationProps {
   isHomepage?: boolean;
 }
@@ -24,12 +22,9 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  // Initialize dark mode state
+  // Always dark mode
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains('dark');
-    setIsDarkMode(isDark);
+    document.documentElement.classList.add('dark');
   }, []);
 
   const handleLogout = async () => {
@@ -37,18 +32,14 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
     navigate('/');
   };
 
-  const toggleDarkMode = () => {
-    const newDarkMode = !isDarkMode;
-    setIsDarkMode(newDarkMode);
-    document.documentElement.classList.toggle('dark');
-  };
+  // Removed dark mode toggle
 
   const navItems = [
-    { path: '/', label: 'Home', icon: Home },
-    { path: '/features', label: 'Features', icon: TrendingUp },
-    { path: '/how-it-works', label: 'How It Works', icon: Zap },
-    { path: '/about', label: 'About', icon: User },
-    { path: '/contact', label: 'Contact', icon: User }
+    { path: '/', label: 'Home', icon: Home, scrollId: 'hero' },
+    { path: '/', label: 'About', icon: User, scrollId: 'about' },
+    { path: '/features', label: 'Features', icon: TrendingUp, scrollId: 'features' },
+    { path: '/how-it-works', label: 'How It Works', icon: Zap, scrollId: 'how-it-works' },
+    { path: '/contact', label: 'Contact', icon: User, scrollId: 'contact' }
   ];
 
   const appNavItems = [
@@ -58,11 +49,13 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
 
   if (isHomepage) {
     return (
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-4 left-0 right-0 z-50 flex justify-center"
-      >
+      <>
+        <CursorGlow />
+        <motion.nav
+          initial={{ y: -100 }}
+          animate={{ y: 0 }}
+          className="fixed top-4 left-0 right-0 z-50 flex justify-center"
+        >
         <div className="glass-nav rounded-full px-6 py-3 shadow-2xl">
           <div className="flex items-center justify-between space-x-8">
             {/* Logo */}
@@ -75,60 +68,56 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-6">
+            {/* Desktop Navigation + Auth Buttons (aligned right) */}
+            <div className="hidden md:flex items-center space-x-6 ml-auto">
               {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`text-white/80 hover:text-white transition-colors text-sm font-medium ${
-                    location.pathname === item.path ? 'text-white' : ''
-                  }`}
+                <button
+                  key={item.label}
+                  onClick={() => {
+                    const el = document.getElementById(item.scrollId || 'hero');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth' });
+                    } else if (location.pathname !== '/') {
+                      // Only navigate if we're not already on the homepage
+                      navigate('/', { state: { scrollTo: item.scrollId } });
+                    }
+                  }}
+                  className={`text-white/80 hover:text-white transition-colors text-sm font-medium ml-0`}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   {item.label}
-                </Link>
+                </button>
               ))}
-            </div>
-
-            {/* Auth Buttons */}
-            <div className="hidden md:flex items-center space-x-3">
-              <button
-                onClick={toggleDarkMode}
-                className="p-2 text-white/80 hover:text-white transition-colors"
-              >
-                {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-              
               {user ? (
-                <div className="flex items-center space-x-3">
+                <>
                   <Link
                     to="/dashboard"
-                    className="bg-white text-dark-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-colors"
+                    className="bg-white text-dark-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-colors ml-4"
                   >
                     Dashboard
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="text-white/80 hover:text-white transition-colors p-2"
+                    className="text-white/80 hover:text-white transition-colors p-2 ml-2"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
-                </div>
+                </>
               ) : (
-                <div className="flex items-center space-x-3">
+                <>
                   <Link
                     to="/login"
-                    className="text-white/80 hover:text-white transition-colors text-sm font-medium"
+                    className="text-white/80 hover:text-white transition-colors text-sm font-medium ml-4"
                   >
                     Login
                   </Link>
                   <Link
                     to="/signup"
-                    className="bg-white text-dark-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-colors"
+                    className="bg-white text-dark-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-colors ml-2"
                   >
                     Start Now
                   </Link>
-                </div>
+                </>
               )}
             </div>
 
@@ -151,16 +140,23 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
             >
               <div className="flex flex-col space-y-3">
                 {navItems.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setIsMenuOpen(false)}
-                    className={`text-white/80 hover:text-white transition-colors text-sm font-medium ${
-                      location.pathname === item.path ? 'text-white' : ''
-                    }`}
+                  <button
+                    key={item.label}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      const el = document.getElementById(item.scrollId || 'hero');
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                      } else if (location.pathname !== '/') {
+                        // Only navigate if we're not already on the homepage
+                        navigate('/', { state: { scrollTo: item.scrollId } });
+                      }
+                    }}
+                    className={`text-white/80 hover:text-white transition-colors text-sm font-medium`}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                   >
                     {item.label}
-                  </Link>
+                  </button>
                 ))}
                 <div className="pt-3 border-t border-white/20">
                   {user ? (
@@ -206,16 +202,19 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
           )}
         </div>
       </motion.nav>
+      </>
     );
   }
 
   // App Navigation (for dashboard/settings pages) - Now using pill design
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className="fixed top-4 left-0 right-0 z-50 flex justify-center"
-    >
+    <>
+      <CursorGlow />
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        className="fixed top-4 left-0 right-0 z-50 flex justify-center"
+      >
       <div className="glass-nav rounded-full px-6 py-3 shadow-2xl">
         <div className="flex items-center justify-between space-x-8">
           {/* Logo */}
@@ -243,15 +242,8 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
             ))}
           </div>
 
-          {/* User Menu */}
+          {/* User Menu (no dark mode toggle) */}
           <div className="hidden md:flex items-center space-x-3">
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 text-white/80 hover:text-white transition-colors"
-            >
-              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
                 <User className="w-4 h-4 text-white" />
@@ -309,6 +301,7 @@ const Navigation: React.FC<NavigationProps> = ({ isHomepage = false }) => {
         )}
       </div>
     </motion.nav>
+    </>
   );
 };
 
